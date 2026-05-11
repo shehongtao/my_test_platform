@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+message ScenarioDataset {
+    optional string name = 1;  // 数据集名称 - 最后落盘的结果文件夹
+    repeated CaseData case_data = 2;
+    optional string description = 3;  // dataset的描述
+}
+
+message CaseData {
+    optional string depend_case = 1;  // 依赖的case名称
+    optional string data_name = 2;  // 数据名称 - 最后落盘的结果文件夹
+    optional string data_path = 3;  // 对应的是一个ScenarioCase格式的文件
+    optional string description = 4;  // case的描述
+}

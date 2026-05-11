@@ -1,0 +1,60 @@
+common_config: {
+    do_infer: true
+    do_eval: false
+    do_verify: true
+    orin_ip: "192.168.2.50"
+    x86_ip: "172.19.78.226"
+    agibot_eval_ws_path: "/home/zy/Downloads/test_proj/agibot_eval_ws"
+    device_sn: "device_0"
+}
+task_output_dir: "/home/zy/Downloads/test_proj/agibot_eval_ws/report"
+dataset_runner_config: [
+{
+dataset_output_name: "power_switch_001"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_002"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_003"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_004"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_005"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_006"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_007"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_008"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_009"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_010"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_011"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+},
+{
+dataset_output_name: "power_switch_012"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/power_switch_case_restart_power_board.pb.txt"
+}
+]

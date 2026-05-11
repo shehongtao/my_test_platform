@@ -1,0 +1,72 @@
+common_config: {
+    do_infer: true
+    do_eval: false
+    do_verify: true
+    orin_ip: "172.19.77.152"
+    x86_ip: "172.19.76.37"
+    agibot_eval_ws_path: "/home/zy/Downloads/test_proj/agibot_eval_ws"
+    device_sn: "device_0"
+}
+task_output_dir: "/home/zy/Downloads/test_proj/agibot_eval_ws/report"
+dataset_runner_config: [
+{
+dataset_output_name: "dataset_nod"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_nod.pb.txt"
+},
+{
+dataset_output_name: "dataset_shake"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_shake.pb.txt"
+},
+{
+dataset_output_name: "dataset_finger_1"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_finger_1.pb.txt"
+},
+{
+dataset_output_name: "dataset_finger_2"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_finger_2.pb.txt"
+},
+{
+dataset_output_name: "dataset_finger_3"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_finger_3.pb.txt"
+},
+{
+dataset_output_name: "dataset_finger_4"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_finger_4.pb.txt"
+},
+{
+dataset_output_name: "dataset_finger_5"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_finger_5.pb.txt"
+},
+{
+dataset_output_name: "dataset_finger_6"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_finger_6.pb.txt"
+},
+{
+dataset_output_name: "dataset_scalar_arm_1"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_scalar_arm_1.pb.txt"
+},
+{
+dataset_output_name: "dataset_scalar_arm_2"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_scalar_arm_2.pb.txt"
+},
+{
+dataset_output_name: "dataset_scalar_arm_3"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_scalar_arm_3.pb.txt"
+},
+{
+dataset_output_name: "dataset_scalar_arm_4"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_scalar_arm_4.pb.txt"
+},
+{
+dataset_output_name: "dataset_scalar_arm_5"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_scalar_arm_5.pb.txt"
+},
+{
+dataset_output_name: "dataset_scalar_arm_6"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_scalar_arm_6.pb.txt"
+},
+{
+dataset_output_name: "dataset_scalar_arm_7"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/full_data/dataset_dir/http/dataset_scalar_arm_7.pb.txt"
+}
+]

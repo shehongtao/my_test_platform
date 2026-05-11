@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+message ScalarParam {
+    optional Header header = 1;
+    repeated string name = 2;
+    repeated float position = 3;
+    repeated float velocity = 4;
+    repeated float effort = 5;
+}
+
+message Header {
+    optional int32 seq = 1;
+    optional TimeStamp stamp = 2;
+    optional string frame_id = 3;
+}
+
+message TimeStamp {
+    optional int32 sec = 1;
+    optional int32 nsec = 2;
+}

@@ -1,0 +1,44 @@
+common_config: {
+    do_infer: true
+    do_eval: false
+    do_verify: true
+    orin_ip: "192.168.2.50"
+    x86_ip: "172.19.76.27"
+    agibot_eval_ws_path: "/home/zy/Downloads/test_proj/agibot_eval_ws"
+    device_sn: "device_0"
+}
+task_output_dir: "/home/zy/Downloads/test_proj/agibot_eval_ws/report"
+dataset_runner_config: [
+{
+dataset_output_name: "0x32_arm"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/fault_code_injection/dataset_file/0x32_arm.pb.txt"
+},
+{
+dataset_output_name: "0x32_head"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/fault_code_injection/dataset_file/0x32_head.pb.txt"
+},
+{
+dataset_output_name: "0x32_left_leg"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/fault_code_injection/dataset_file/0x32_left_leg.pb.txt"
+},
+{
+dataset_output_name: "0x32_right_leg"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/fault_code_injection/dataset_file/0x32_right_leg.pb.txt"
+},
+{
+dataset_output_name: "0x32_power"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/fault_code_injection/dataset_file/0x32_power.pb.txt"
+},
+{
+dataset_output_name: "0x32_IMU"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/fault_code_injection/dataset_file/0x32_IMU.pb.txt"
+},
+{
+dataset_output_name: "0x32_MCU"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/fault_code_injection/dataset_file/0x32_MCU.pb.txt"
+},
+{
+dataset_output_name: "0x32_MDC"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/fault_code_injection/dataset_file/0x32_MDC.pb.txt"
+}
+]

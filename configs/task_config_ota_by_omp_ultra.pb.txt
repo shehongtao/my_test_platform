@@ -1,0 +1,36 @@
+common_config: {
+    do_infer: true
+    do_eval: false
+    do_verify: true
+    orin_ip: "172.19.77.45"
+    x86_ip: "172.19.76.27"
+    agibot_eval_ws_path: "/home/zy/Downloads/test_proj/agibot_eval_ws"
+    device_sn: "device_0"
+}
+task_output_dir: "/home/zy/Downloads/test_proj/agibot_eval_ws/report"
+dataset_runner_config: [
+{
+dataset_output_name: "ota_by_omp_001"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/ota_update_by_omp_ultra.pb.txt"
+},
+{
+dataset_output_name: "ota_by_omp_002"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/ota_update_by_omp_ultra.pb.txt"
+},
+{
+dataset_output_name: "ota_by_omp_003"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/ota_update_by_omp_ultra.pb.txt"
+},
+{
+dataset_output_name: "ota_by_omp_004"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/ota_update_by_omp_ultra.pb.txt"
+},
+{
+dataset_output_name: "ota_by_omp_005"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/ota_update_by_omp_ultra.pb.txt"
+},
+{
+dataset_output_name: "ota_by_omp_006"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/ota_update_by_omp_ultra.pb.txt"
+}
+]

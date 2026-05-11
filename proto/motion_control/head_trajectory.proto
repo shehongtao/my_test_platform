@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+message HeadTrajectories {  // 多次头部轨迹
+    repeated HeadTrajectory head_trajectory = 1;
+}
+
+message HeadTrajectory {  // 单次头部轨迹
+    optional HeadCommand shake = 1;
+    optional HeadCommand nod = 2;
+    optional int32 duration = 3;  // 行为持续时间
+}
+
+message HeadCommand {
+    optional string name = 1;  // 名称
+    optional int32 sequence = 2;  // 关节消息的序号
+    optional float position = 3;  // 关节角度，单位：弧度 or m  [-0.785, 0.785]
+    optional float velocity = 4;  // 关节角速度，单位：弧度/秒 or m/s [0, 1] 摇头点头都有速度控制
+    optional float effort = 5;  // 关节扭矩，单位：N
+    optional float stiffness = 6;  // 阻尼，单位： N·m/rad or N/m
+    optional float damping = 7;  // 阻尼单位： N·s/m or N·m·s/rad
+}

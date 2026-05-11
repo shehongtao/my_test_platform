@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+message VoiceRequests {
+    repeated VoiceRequest voice_request = 1;
+}
+
+message VoiceRequest {
+    optional string voice_name = 1;
+    optional string voice_file_path = 2;
+    optional string expect_action_type = 3;  // 预期的 action type
+    optional string expect_action_value = 4;  // 预期的 action内容
+    optional string expect_asr_value = 5;  // 预期的 语音识别结果
+    optional string expect_res_text = 6;  // 预期的 返回结果
+    optional bool assert_res_text = 7;  // 若为True，则返回文本需要相等。若为False，则判断其不为空
+    optional bool assert_action_type = 8;  // 是否判断action类型
+    optional bool assert_action_value = 9;  // 是否判断action内容
+    optional bool assert_asr_value = 10;  // 若为True，则返回文本需要相等，若为False，则判断其不为空
+}

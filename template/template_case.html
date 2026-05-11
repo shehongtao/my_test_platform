@@ -1,0 +1,673 @@
+<html align='left'>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    <style>body {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      /* do not increase min-width as some may use split screens */
+      min-width: 800px;
+      color: #999;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: black;
+    }
+
+    h2 {
+      font-size: 16px;
+      color: black;
+    }
+
+    p {
+      color: black;
+    }
+
+    a {
+      color: #999;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    td {
+      width: 100px; /* 设置td的宽度 */
+      white-space: nowrap; /* 防止文本换行 */
+      overflow: hidden; /* 隐藏超出部分 */
+      text-overflow: ellipsis; /* 显示省略号 */
+    }
+
+    /******************************
+     * SUMMARY INFORMATION
+     ******************************/
+    #environment td {
+      padding: 5px;
+      border: 1px solid #E6E6E6;
+    }
+    #environment tr:nth-child(odd) {
+      background-color: #f6f6f6;
+    }
+
+    /******************************
+     * TEST RESULT COLORS
+     ******************************/
+    span.passed,
+    .passed .col-result {
+      color: green;
+    }
+
+    span.skipped,
+    span.xfailed,
+    span.rerun,
+    span.crashed,
+    .crashed .col-result,
+    .skipped .col-result,
+    .xfailed .col-result,
+    .rerun .col-result {
+      color: orange;
+    }
+
+    span.error,
+    span.failed,
+    span.xpassed,
+    .error .col-result,
+    .failed .col-result,
+    .xpassed .col-result {
+      color: red;
+    }
+
+    /******************************
+     * RESULTS TABLE
+     *
+     * 1. Table Layout
+     * 2. Extra
+     * 3. Sorting items
+     *
+     ******************************/
+    /*------------------
+     * 1. Table Layout
+     *------------------*/
+    #results-table {
+      border: 1px solid #e6e6e6;
+      color: #999;
+      font-size: 12px;
+      width: 100%;
+    }
+    #results-table th,
+    #results-table td {
+      padding: 5px;
+      border: 1px solid #E6E6E6;
+      text-align: left;
+    }
+    #results-table th {
+      font-weight: bold;
+    }
+
+    #info-table {
+      background-color: white;
+      font-size: 15px;
+      color: black;
+    }
+
+    /*------------------
+     * 2. Extra
+     *------------------*/
+    .log {
+      background-color: #e6e6e6;
+      border: 1px solid #e6e6e6;
+      color: black;
+      display: block;
+      font-family: "Courier New", Courier, monospace;
+      height: 230px;
+      overflow-y: scroll;
+      padding: 5px;
+      white-space: pre-wrap;
+    }
+    .log:only-child {
+      height: inherit;
+    }
+
+    div.image {
+      border: 1px solid #e6e6e6;
+      float: right;
+      height: 240px;
+      margin-left: 5px;
+      overflow: hidden;
+      width: 320px;
+    }
+    div.image img {
+      width: 320px;
+    }
+
+    div.video {
+      border: 1px solid #e6e6e6;
+      float: right;
+      height: 240px;
+      margin-left: 5px;
+      overflow: hidden;
+      width: 320px;
+    }
+    div.video video {
+      overflow: hidden;
+      width: 320px;
+      height: 240px;
+    }
+
+    .collapsed {
+      display: none;
+    }
+
+    .expander::after {
+      content: " (show details)";
+      color: #BBB;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    .collapser::after {
+      content: " (hide details)";
+      color: #BBB;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    /*------------------
+     * 3. Sorting items
+     *------------------*/
+    .sortable {
+      cursor: pointer;
+    }
+
+    .sortable_num {
+      cursor: pointer;
+    }
+
+    .sort-icon {
+      font-size: 0px;
+      float: left;
+      margin-right: 5px;
+      margin-top: 5px;
+      /*triangle*/
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+    }
+    .inactive .sort-icon {
+      /*finish triangle*/
+      border-top: 8px solid #E6E6E6;
+    }
+    .asc.active .sort-icon {
+      /*finish triangle*/
+      border-bottom: 8px solid #999;
+    }
+    .desc.active .sort-icon {
+      /*finish triangle*/
+      border-top: 8px solid #999;
+    }
+
+    /******************************
+     * CUSTOM CSS
+     * ./lib/detail_link.css
+     ******************************/
+
+    .detail_link {
+        text-align: left;
+        color: blue;
+    }
+
+    .textarea_matched {
+        width: 14%;
+        height: 400px;
+    }
+
+    .textarea_missed {
+        width: 14%;
+        height: 400px;
+    }
+
+    .textarea_mistake {
+        width: 14%;
+        height: 400px;
+    }
+
+    .textarea_heading {
+        width: 14%;
+        height: 400px;
+    }
+
+    .textarea_object_dis {
+        width: 14%;
+        height: 400px;
+    }
+
+    .textarea_lat_dis {
+        width: 14%;
+        height: 400px;
+    }
+
+    .textarea_lon_dis {
+        width: 14%;
+        height: 400px;
+    }
+
+    .empty {
+        display: none;
+    }
+
+    .skipped {
+        display: none;
+    }
+
+    input[data-test-result="skipped"] {
+        display: none;
+    }
+
+    .log {
+        display: none;
+    }
+    .extra a{ padding:0 10px;}
+</style>
+</head>
+
+<body>
+    <h1>Case测试报告</h1>
+    <h2>Case描述：{{ body.case_desc }}</h2>
+    <table id="info-table2" border="1" width="40%">
+      <tr>
+        <td>数据集结果均值</td>
+        <td>评测指标1</td>
+        <td>评测指标2</td>
+        <td>评测指标3</td>
+        <td>评测指标4</td>
+        <td>评测指标5</td>
+        <td>评测指标6</td>
+        <td>评测指标7</td>
+        <td>评测指标8</td>
+      </tr>
+      <tr>
+          <td>Result</td>
+          <td>评测指标-值1</td>
+          <td>评测指标-值2</td>
+          <td>评测指标-值3</td>
+          <td>评测指标-值4</td>
+          <td>评测指标-值5</td>
+          <td>评测指标-值6</td>
+          <td>评测指标-值7</td>
+          <td>评测指标-值8</td>
+      </tr>
+    </table>
+    <h2>Run Info</h2>
+    <p>{{ body.total_step_count }} steps ran in {{ body.total_time }} seconds</p>
+    <h2>Step Summary</h2>
+    <h2>详细信息</h2>
+
+    <table id="results-table" border="1" width = "100%" cellspacing='0' cellpadding='0' align='left'>
+    <input checked="true" class="filter" data-test-result="passed" name="filter_checkbox" onchange="filterTable(this)" type="checkbox">
+    <span class="passed">{{ body.passed_count }} passed</span>
+
+    <input checked="true" class="filter" data-test-result="failed" name="filter_checkbox" onchange="filterTable(this)" type="checkbox">
+    <span class="failed">{{ body.failed_count }} failed</span>
+
+    <input checked="true" class="filter" data-test-result="crashed" name="filter_checkbox" onchange="filterTable(this)" type="checkbox">
+    <span class="crashed">{{ body.crashed_count }} crashed</span>
+    <thead id="results-table-head">
+        <tr>
+            <th class="sortable time initial-sort asc active" col="result">
+                Result
+            </th>
+            <th class="sortable_num asc inactive" col="step">
+                Step
+            </th>
+            <th class="sortable time asc inactive" col="name">
+                Name
+            </th>
+            <th class="sortable time asc inactive" col="param">
+                Param
+            </th>
+
+        </tr>
+    </thead>
+
+    {% for case in body.step_result_list %}
+        {% if case.verify_result=="Passed" %}
+            <tbody class="passed results-table-row">
+        {% elif case.verify_result=="Failed" %}
+            <tbody class="failed results-table-row">
+        {% elif case.verify_result=="Crashed" %}
+            <tbody class="crashed results-table-row">
+        {% endif %}
+            <tr>
+              <td class="col-result">{{ case.verify_result }}</td>
+              <td class="col-step">{{ case.step }}</td>
+              <td class="col-name">{{ case.name }}</td>
+              <td class="col-param">{{ case.param }}</td>
+            </tr>
+            <tr class="">
+              <td class="extra" colspan="4">
+                <div>
+                    <div display="">
+                        <span>{{ case.step_response }}</span>
+                    </div>
+                </div>
+              </td>
+            </tr>
+
+        </tbody>
+    {% endfor %}
+    </table>
+    </body>
+    <script>/* This Source Code Form is subject to the terms of the Mozilla Public
+     * License, v. 2.0. If a copy of the MPL was not distributed with this file,
+     * You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+
+    function toArray(iter) {
+        if (iter === null) {
+            return null;
+        }
+        return Array.prototype.slice.call(iter);
+    }
+
+    function find(selector, elem) { // eslint-disable-line no-redeclare
+        if (!elem) {
+            elem = document;
+        }
+        return elem.querySelector(selector);
+    }
+
+    function findAll(selector, elem) {
+        if (!elem) {
+            elem = document;
+        }
+        return toArray(elem.querySelectorAll(selector));
+    }
+
+    function sortColumn(elem) {
+        toggleSortStates(elem);
+        const colIndex = toArray(elem.parentNode.childNodes).indexOf(elem);
+        let key;
+        if (elem.classList.contains('result')) {
+            key = keyResult;
+        } else if (elem.classList.contains('links')) {
+            key = keyLink;
+        } else {
+            key = keyAlpha;
+        }
+        sortTable(elem, key(colIndex));
+    }
+
+    function sortNumColumn(elem) {
+        toggleSortStates(elem);
+        const colIndex = toArray(elem.parentNode.childNodes).indexOf(elem);
+        let key;
+        if (elem.classList.contains('result')) {
+            key = keyResult;
+        } else if (elem.classList.contains('links')) {
+            key = keyLink;
+        } else {
+            key = keyAlpha;
+        }
+        sortTableByNum(elem, key(colIndex));
+    }
+
+    function showAllExtras() { // eslint-disable-line no-unused-vars
+        findAll('.col-result').forEach(showExtras);
+    }
+
+    function hideAllExtras() { // eslint-disable-line no-unused-vars
+        findAll('.col-result').forEach(hideExtras);
+    }
+
+    function showExtras(colresultElem) {
+        const extras = colresultElem.parentNode.nextElementSibling;
+        const expandcollapse = colresultElem.firstElementChild;
+        extras.classList.remove('collapsed');
+        expandcollapse.classList.remove('expander');
+        expandcollapse.classList.add('collapser');
+    }
+
+    function hideExtras(colresultElem) {
+        const extras = colresultElem.parentNode.nextElementSibling;
+        const expandcollapse = colresultElem.firstElementChild;
+        extras.classList.add('collapsed');
+        expandcollapse.classList.remove('collapser');
+        expandcollapse.classList.add('expander');
+    }
+
+    function showFilters() {
+        const filterItems = document.getElementsByClassName('filter');
+        for (let i = 0; i < filterItems.length; i++)
+            filterItems[i].hidden = false;
+    }
+
+    function addCollapse() {
+        // Add links for show/hide all
+        const resulttable = find('table#results-table');
+        const showhideall = document.createElement('p');
+        showhideall.innerHTML = '<a href="javascript:showAllExtras()">Show all details</a> / ' +
+                                '<a href="javascript:hideAllExtras()">Hide all details</a>';
+        resulttable.parentElement.insertBefore(showhideall, resulttable);
+
+        // Add show/hide link to each result
+        findAll('.col-result').forEach(function(elem) {
+            const collapsed = getQueryParameter('collapsed') || 'Passed';
+            const extras = elem.parentNode.nextElementSibling;
+            const expandcollapse = document.createElement('span');
+            if (extras.classList.contains('collapsed')) {
+                expandcollapse.classList.add('expander');
+            } else if (collapsed.includes(elem.innerHTML)) {
+                extras.classList.add('collapsed');
+                expandcollapse.classList.add('expander');
+            } else {
+                expandcollapse.classList.add('collapser');
+            }
+            elem.appendChild(expandcollapse);
+
+            elem.addEventListener('click', function(event) {
+                if (event.currentTarget.parentNode.nextElementSibling.classList.contains('collapsed')) {
+                    showExtras(event.currentTarget);
+                } else {
+                    hideExtras(event.currentTarget);
+                }
+            });
+        });
+    }
+
+    function getQueryParameter(name) {
+        const match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+        return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+    }
+
+    function init () { // eslint-disable-line no-unused-vars
+        resetSortHeaders();
+
+        addCollapse();
+
+        showFilters();
+
+        sortColumn(find('.initial-sort'));
+
+        findAll('.sortable').forEach(function(elem) {
+            elem.addEventListener('click',
+                function() {
+                    sortColumn(elem);
+                }, false);
+        });
+        findAll('.sortable_num').forEach(function(elem) {
+            elem.addEventListener('click',
+                function() {
+                    sortNumColumn(elem);
+                }, false);
+        });
+    }
+    init();
+    function sortTable(clicked, keyFunc) {
+        const rows = findAll('.results-table-row');
+        const reversed = !clicked.classList.contains('asc');
+        const sortedRows = sort(rows, keyFunc, reversed);
+        /* Whole table is removed here because browsers acts much slower
+         * when appending existing elements.
+         */
+        const thead = document.getElementById('results-table-head');
+        document.getElementById('results-table').remove();
+        const parent = document.createElement('table');
+        parent.id = 'results-table';
+        parent.appendChild(thead);
+        sortedRows.forEach(function(elem) {
+            parent.appendChild(elem);
+        });
+        document.getElementsByTagName('BODY')[0].appendChild(parent);
+    }
+
+    function sortTableByNum(clicked, keyFunc) {
+          const rows = findAll('.results-table-row');
+          const reversed = !clicked.classList.contains('asc');
+          const sortedRows = sort_by_num(rows, keyFunc, reversed);
+          /* Whole table is removed here because browsers acts much slower
+           * when appending existing elements.
+           */
+          const thead = document.getElementById('results-table-head');
+          document.getElementById('results-table').remove();
+          const parent = document.createElement('table');
+          parent.id = 'results-table';
+          parent.appendChild(thead);
+          sortedRows.forEach(function(elem) {
+              parent.appendChild(elem);
+          });
+          document.getElementsByTagName('BODY')[0].appendChild(parent);
+      }
+
+
+    function sort(items, keyFunc, reversed) {
+        const sortArray = items.map(function(item, i) {
+            return [keyFunc(item), i];
+        });
+
+        sortArray.sort(function(a, b) {
+            const keyA = a[0];
+            const keyB = b[0];
+
+            if (keyA == keyB) return 0;
+
+            if (reversed) {
+                return keyA < keyB ? 1 : -1;
+            } else {
+                return keyA > keyB ? 1 : -1;
+            }
+        });
+
+        return sortArray.map(function(item) {
+            const index = item[1];
+            return items[index];
+        });
+    }
+
+    function sort_by_num(items, keyFunc, reversed) {
+        const sortArray = items.map(function(item, i) {
+            return [keyFunc(item), i];
+        });
+
+        sortArray.sort(function(a, b) {
+          console.log(a,b)
+            const keyA = a[0];
+            const keyB = b[0];
+
+            if (keyA == keyB) return 0;
+
+            if (reversed) {
+                return Number(keyA) < Number(keyB) ? 1 : -1;
+            } else {
+                return Number(keyA) > Number(keyB) ? 1 : -1;
+            }
+        });
+
+        return sortArray.map(function(item) {
+            const index = item[1];
+            return items[index];
+        });
+    }
+
+    function keyAlpha(colIndex) {
+        return function(elem) {
+            let numer = (elem.childNodes[1].childNodes[colIndex].firstChild.textContent)
+            let text = elem.childNodes[1].childNodes[colIndex].firstChild.data?.toLowerCase()
+            return numer?Number(numer):text ;
+            };
+    }
+
+    function keyLink(colIndex) {
+        return function(elem) {
+            const dataCell = elem.childNodes[1].childNodes[colIndex].firstChild;
+            return dataCell == null ? '' : dataCell.innerText.toLowerCase();
+        };
+    }
+
+    function keyResult(colIndex) {
+        return function(elem) {
+            const strings = ['Error', 'Failed', 'Rerun', 'XFailed', 'XPassed',
+                'Skipped', 'Passed'];
+            return strings.indexOf(elem.childNodes[1].childNodes[colIndex].firstChild.data);
+        };
+    }
+
+    function resetSortHeaders() {
+        findAll('.sort-icon').forEach(function(elem) {
+            elem.parentNode.removeChild(elem);
+        });
+        findAll('.sortable').forEach(function(elem) {
+            const icon = document.createElement('div');
+            icon.className = 'sort-icon';
+            icon.textContent = 'vvv';
+            elem.insertBefore(icon, elem.firstChild);
+            elem.classList.remove('desc', 'active');
+            elem.classList.add('asc', 'inactive');
+        });
+
+        findAll('.sortable_num').forEach(function(elem) {
+            const icon = document.createElement('div');
+            icon.className = 'sort-icon';
+            icon.textContent = 'vvv';
+            elem.insertBefore(icon, elem.firstChild);
+            elem.classList.remove('desc', 'active');
+            elem.classList.add('asc', 'inactive');
+        });
+    }
+
+    function toggleSortStates(elem) {
+        //if active, toggle between asc and desc
+        if (elem.classList.contains('active')) {
+            elem.classList.toggle('asc');
+            elem.classList.toggle('desc');
+        }
+
+        //if inactive, reset all other functions and add ascending active
+        if (elem.classList.contains('inactive')) {
+            resetSortHeaders();
+            elem.classList.remove('inactive');
+            elem.classList.add('active');
+        }
+    }
+
+    function isAllRowsHidden(value) {
+        return value.hidden == false;
+    }
+
+    function filterTable(elem) { // eslint-disable-line no-unused-vars
+        const outcomeAtt = 'data-test-result';
+        const outcome = elem.getAttribute(outcomeAtt);
+        const classOutcome = outcome + ' results-table-row';
+        const outcomeRows = document.getElementsByClassName(classOutcome);
+
+        for(let i = 0; i < outcomeRows.length; i++){
+            outcomeRows[i].hidden = !elem.checked;
+        }
+
+        const rows = findAll('.results-table-row').filter(isAllRowsHidden);
+        const allRowsHidden = rows.length == 0 ? true : false;
+        const notFoundMessage = document.getElementById('not-found-message');
+        notFoundMessage.hidden = !allRowsHidden;
+    }
+    </script>
+</html>

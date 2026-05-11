@@ -1,0 +1,10 @@
+unit_test/**/*
+report/**/*
+testdata/**
+proto_out/**/*
+**/__pycache__
+**/**/__pycache__
+.idead
+!unit_test/.gitkeep
+!report/.gitkeep
+!proto_out/.gitkeep

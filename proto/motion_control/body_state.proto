@@ -1,0 +1,22 @@
+syntax = "proto3";
+import "motion_control/scalar_trajectory.proto";
+
+message BodyJointTrajectory {
+    optional BothScalarTrajectory both_scalar_traj = 1;
+    optional BothOtherJointTrajectory both_other_traj = 2;
+}
+
+message BothOtherJointTrajectory {
+    optional ScalarTrajectory left_joint_traj = 1;
+    optional ScalarTrajectory right_joint_traj = 2;
+}
+
+message OtherJointTrajectory {
+    optional float hip_roll = 1;  // 臀部翻滚
+    optional float hip_yaw = 2;  // 髋关节偏航
+    optional float hip_pitch = 3;  // 髋关节倾斜度
+    optional float tarsus = 4;  // 跗骨
+    optional float toe_pitch = 5;  // 脚趾倾斜
+    optional float toe_roll = 6;  // 脚趾翻滚
+}
+

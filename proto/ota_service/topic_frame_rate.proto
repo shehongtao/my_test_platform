@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+
+message ExpectTopicList {
+    repeated ExpectTopicRate expect_topic_rate = 1;
+}
+
+message ExpectTopicRate {
+    optional string topic_name = 1;
+    optional float expect_rate = 2;
+}

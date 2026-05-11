@@ -1,0 +1,24 @@
+common_config: {
+    do_infer: true
+    do_eval: false
+    do_verify: true
+    orin_ip: "192.168.2.50"
+    x86_ip: "172.19.76.27"
+    agibot_eval_ws_path: "/home/zy/Downloads/test_proj/agibot_eval_ws"
+    device_sn: "device_0"
+}
+task_output_dir: "/home/zy/Downloads/test_proj/agibot_eval_ws/report"
+dataset_runner_config: [
+{
+dataset_output_name: "sm_state_switch_001"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/sm_state_switch/sm_switch_state.pb.txt"
+},
+{
+dataset_output_name: "sm_state_switch_002"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/sm_state_switch/sm_switch_state.pb.txt"
+},
+{
+dataset_output_name: "sm_state_switch_003"
+dataset_path: "/home/zy/Downloads/test_proj/agibot_eval_ws/testdata/sm_state_switch/sm_switch_state.pb.txt"
+}
+]

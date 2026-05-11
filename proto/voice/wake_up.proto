@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+message Motion {
+    optional string motion_id = 1;
+    optional string motion_des = 2;
+}
+
+message WakeUp {
+    optional string text = 1;
+    optional Motion motion_info = 2;
+    optional Motion emotion_info = 3;
+    optional string reason = 4;
+    optional string domain = 5;
+}

@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+message BothScalarTrajectories {  // 双臂多次轨迹数组
+    repeated BothScalarTrajectory both_scalar_trajectory = 1;  // 双臂单次运动
+}
+
+message BothScalarTrajectory {  // 双臂单次轨迹点
+    optional ScalarTrajectory left_scalar_trajectory = 1;
+    optional ScalarTrajectory right_scalar_trajectory = 2;
+    optional int32 duration = 3;  // 行为持续时间
+}
+
+message ScalarTrajectory {
+    repeated float positions = 1;
+    repeated float velocities = 2;
+    repeated float accelerations = 3;
+}
+
+message ScalarTrajectoryParam {
+    optional ScalarPosition position = 1;
+    optional ScalarVelocities velocities = 2;
+    optional ScalarAccelerations acc = 3;
+}
+
+message ScalarPosition {  // 角度
+    optional float arm_joint_0 = 1;  // 肩膀第一关节 [-2.91, 2.91]
+    optional float arm_joint_1 = 2;  // 肩膀第二关节 左肩[-0.46, 1.6], 右肩[-1.6, 0.46]
+    optional float arm_joint_2 = 3;  // 肩膀第三关节 [-2.91, 2.91]
+    optional float arm_joint_3 = 4;  // 肩膀第四关节 左肩[-2.0， -0.03]， 右肩[0.03, 2.0]
+    optional float arm_joint_4 = 5;  // 肩膀第五关节 [-2.94, 2.94]
+    optional float arm_joint_5 = 6;  // 手臂第六关节 [-0.45, 0.45]
+    optional float arm_joint_6 = 7;  // 手臂第七关节 [-0.35, 0.35]
+}
+
+message ScalarVelocities {  // 速度
+    optional float v_joint_0 = 1;
+    optional float v_joint_1 = 2;
+    optional float v_joint_2 = 3;
+    optional float v_joint_3 = 4;
+    optional float v_joint_4 = 5;
+    optional float v_joint_5 = 6;
+    optional float v_joint_6 = 7;
+}
+
+message ScalarAccelerations {  // 加速度
+    optional float acc_joint_0 = 1;
+    optional float acc_joint_1 = 2;
+    optional float acc_joint_2 = 3;
+    optional float acc_joint_3 = 4;
+    optional float acc_joint_4 = 5;
+    optional float acc_joint_5 = 6;
+    optional float acc_joint_6 = 7;
+}

@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+message FaultCodeInjection {  // 故障码注入
+    optional FaultCodeInfo fault_code_info = 1;  // 故障码信息
+    optional FaultCodeAssert fault_code_assert = 2;  // 故障码校验信息
+}
+
+message FaultCodeInfo {  // 故障码信息
+    optional string fault_code = 1;  // 故障码
+    optional string fault_name = 2;  // 故障名称
+}
+
+message FaultCodeAssert {  // 故障码校验信息
+    optional string warning_code = 1;  // 告警码
+    optional string warning_level = 2;  // 告警码等级
+    optional string warning_text = 3;  // 告警文段
+    optional string warning_status = 4;  // 告警状态
+    optional string warning_light = 5;  // 告警灯光
+    optional string warning_voice = 6;  // 告警语音
+    optional string warning_type = 7;  // 上报类型
+}
+

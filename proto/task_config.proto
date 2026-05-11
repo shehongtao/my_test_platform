@@ -1,0 +1,27 @@
+syntax = "proto3";
+import "scenario_data.proto";
+
+message CommonConfig {
+    optional bool do_infer = 1;  // case开关
+    optional bool do_eval = 2;  // 评测开关
+    optional string orin_ip = 3;  // 机器人ip地址 orin板子
+    optional string agibot_eval_ws_path = 4;  // 测试框架路径
+}
+
+message TaskRunnerConfig {
+    optional CommonConfig common_config = 1;
+    optional string task_output_dir = 2;  // report路径
+    repeated DatasetRunnerConfig dataset_runner_config = 3;
+}
+
+message DatasetRunnerConfig {
+    optional CommonConfig common_config = 1;
+    optional string dataset_output_name = 2;  // 数据集输出结果的文件夹名称
+    optional string dataset_path = 3;  // 数据集文件路径
+}
+
+message CaseRunnerConfig {
+    optional CommonConfig common_config = 1;
+    optional string dataset_output_path = 2;  // 数据集输出结果的文件夹路径
+    optional CaseData case_data = 3;
+}

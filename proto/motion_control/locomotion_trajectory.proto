@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+message LocomotionTrajectories {
+    repeated LocomotionVelocity locomotion_velocity = 1;
+}
+
+message LocomotionVelocity {
+    optional int32 range_count = 1;
+    optional float forward_velocity = 2;
+    optional float lateral_velocity = 3;
+    optional float angular_velocity = 4;
+    optional int32 duration = 5;  // 行为持续时间
+}

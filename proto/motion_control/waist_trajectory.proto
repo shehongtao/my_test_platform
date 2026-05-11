@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+message WaistTrajectories {
+    optional WaistLiftTrajectories waist_lift_trajectories = 1;
+    optional WaistSidewaysTrajectories waist_sideways_trajectories = 2;
+    optional WaistPitchTrajectories waist_pitch_trajectories = 3;
+    optional WaistTwistTrajectories waist_twist_trajectories = 4;
+}
+
+message WaistLiftTrajectories {
+    repeated WaistLiftTrajectory waist_lift_trajectory = 1;
+}
+
+message WaistSidewaysTrajectories {
+    repeated WaistSidewaysTrajectory waist_sideways_trajectory = 1;
+}
+
+message WaistPitchTrajectories {
+    repeated WaistPitchTrajectory waist_pitch_trajectory = 1;
+}
+
+message WaistTwistTrajectories {
+    repeated WaistTwistTrajectory waist_twist_trajectory = 1;
+}
+
+message WaistSidewaysTrajectory {
+    optional int32 range_count = 1;  // 轮循次数
+    optional float waist_sideways_value = 2;  // 腰部侧身角度值；范围：-0.5236~0.5236；单位: rad；方向：-为左侧身，+为右侧
+}
+
+message WaistPitchTrajectory {
+    optional int32 range_count = 1;  // 轮循次数
+    optional float waist_pitch_value = 2;  // 腰部俯仰角度值；范围：-0.5236~0.5236；单位: rad；方向：-为俯，+为仰
+}
+
+message WaistLiftTrajectory {
+    optional int32 range_count = 1;  // 轮循次数
+    optional float waist_lift_value = 2;  // 腰部垂直位移值；范围：-0.15~0.04；单位: m；方向：-为下蹲，+为上升
+}
+
+message WaistTwistTrajectory {
+    optional int32 range_count = 1;
+    optional float waist_twist_value = 2;  // 腰部转身角度值；范围：-0.5236~0.5236；单位: rad；方向：-为左转，+为右转
+}

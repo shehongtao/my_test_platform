@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+message RpcCaseVerifyResult {
+
+}
+
+message CaseActionRes {
+
+}
+
+message CaseTaskStateRes {
+
+}
+
+message CaseJointStateRes {
+
+}
+
+message CaseJointAngleRes {
+
+}
+
+message CaseHandStateRes {
+
+}
+
+message CaseHeadStateRes {
+
+}

@@ -1,0 +1,16 @@
+common_config: {
+    do_infer: true
+    do_eval: false
+    do_verify: true
+    orin_ip: "172.19.77.45"
+    x86_ip: "172.19.76.27"
+    agibot_eval_ws_path: "/home/zy/Downloads/test_proj/agibot_eval_ws"
+    device_sn: "device_0"
+}
+task_output_dir: "/home/zy/Downloads/test_proj/agibot_eval_ws/report"
+dataset_runner_config: [
+{
+dataset_output_name: "wake_up_voice"
+dataset_path: "/home/zy/Downloads/voice_second_dev_dataset/wake_up_dataset.pb.txt"
+}
+]

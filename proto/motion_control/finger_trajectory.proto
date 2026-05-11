@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+message BothFingerTrajectories {  // 多次双手手指轨迹数组
+    repeated BothFingerTrajectory both_finger_trajectory = 1;
+}
+
+message BothFingerTrajectory {  // 单次双手手指轨迹点
+    optional FingerTrajectory left_finger_trajectory = 1;
+    optional FingerTrajectory right_finger_trajectory = 2;
+    optional int32 duration = 3;  // 行为持续时间
+}
+
+message FingerTrajectory {
+    optional FingerPos pos = 1;  // 手指角度参数
+    optional FingerToq toq = 2;  // 手指力度参数
+}
+
+message FingerPos {
+    optional int32 thumb_pos_0 = 1;  // 大拇指第一处关节 [0, 2000]
+    optional int32 thumb_pos_1 = 2;  // 大拇指第二处关节  [0, 2000]
+    optional int32 index_pos = 3;  // 食指  [0, 2000]
+    optional int32 middle_pos = 4;  // 中指  [0, 2000]
+    optional int32 ring_pos = 5;  // 无名指  [0, 2000]
+    optional int32 pinky_pos = 6;  // 小指  [0, 2000]
+}
+
+message FingerToq {
+    optional int32 thumb_toq_0 = 1;  // 大拇指第一处关节 [0-5700]
+    optional int32 thumb_toq_1 = 2;  // 大拇指第二处关节 [0-5700]
+    optional int32 index_toq = 3;  // 食指 [0-5700]
+    optional int32 middle_toq = 4;  // 中指 [0-5700]
+    optional int32 ring_toq = 5;  // 无名指 [0-5700]
+    optional int32 pinky_toq = 6;  // 小指 [0-5700]
+}

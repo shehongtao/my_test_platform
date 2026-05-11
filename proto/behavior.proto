@@ -1,0 +1,113 @@
+syntax = "proto3";
+
+import "motion_control/finger_trajectory.proto";
+import "motion_control/head_trajectory.proto";
+import "motion_control/scalar_trajectory.proto";
+import "motion_control/locomotion_trajectory.proto";
+import "motion_control/waist_trajectory.proto";
+
+
+enum McAction08 {
+    McAction_DEFAULT = 0;
+    McAction_JOINT_DEFAULT = 1;
+    McAction_RL_JOINT_DEFAULT = 2;
+
+    McAction_STAND_UP = 3;
+    McAction_SIT_DOWN = 4;
+    McAction_MOBILE_PLATFORM_STAND_UP = 5;
+    McAction_MOBILE_PLATFORM_SIT_DOWN = 6;
+
+    McAction_PASSIVE_UPPER_BODY_PLANNING_MOVE = 7;
+    McAction_PASSIVE_UPPER_BODY_COLLISON_ESCAPE = 8;
+    McAction_PASSIVE_UPPER_BODY_JOINT_SERVO = 9;
+
+    McAction_JOINT_FREEZE = 10;
+    McAction_STAND_ARM_FREEZE = 11;
+
+    McAction_STAND_DEFAULT = 12;
+    McAction_STAND_ARM_EXT_JOINT_SERVO = 13;
+    McAction_STAND_ARM_EXT_JOINT_TRAJ = 14;
+    McAction_STAND_ARM_EXT_JOINT_ONLINE_TRAJ = 15;
+
+    McAction_LOCOMOTION_DEFAULT = 16;
+    McAction_LOCOMOTION_ARM_EXT_JOINT_SERVO = 17;
+
+    McAction_RL_LOCOMOTION_DEFAULT = 18;
+    McAction_RL_LOCOMOTION_ARM_EXT_JOINT_SERVO = 19;
+    McAction_RL_LOCOMOTION_ARM_EXT_PLANNING_MOVE = 20;
+    McAction_RL_LOCOMOTION_ARM_EXT_COLLISON_ESCAPE = 21;
+    McAction_RL_WHOLE_BODY_EXT_JOINT_SERVO = 22;
+    McAction_RL_WHOLE_BODY_DANCE = 23;
+}
+
+/* enum McAction {
+    McAction_DEFAULT = 0;  // "默认模式"
+    McAction_PASSIVE_DEFAULT = 1;  //被动模式
+    McAction_PASSIVE_UPPER_BODY_JOINT_SERVO = 2; // 下肢被动上肢伺服模式
+    McAction_JOINT_DEFAULT = 3;  // 位控站立模式
+    McAction_JOINT_FREEZE = 4;  // 位控关节锁定模式
+    McAction_STAND_DEFAULT = 5;  // 力控站立模式
+    McAction_STAND_ARM_FREEZE = 6;  // 力控站立上肢锁定模式
+    McAction_STAND_ARM_EXT_JOINT_SERVO = 7;  // 力控站立上肢伺服模式
+    McAction_STAND_ARM_EXT_JOINT_TRAJ = 8;  // 力控站立上肢规划模式
+    McAction_STAND_ARM_EXT_JOINT_ONLINE_TRAJ = 9;  // 力控站立上肢规划在线模式
+    McAction_LOCOMOTION_DEFAULT = 10;  // 行走模式
+    McAction_LOCOMOTION_ARM_EXT_JOINT_SERVO = 11;  // 下肢行走上肢伺服模式
+    McAction_NAVIGATION_DEFAULT = 12;  // 导航模式
+    McAction_RL_JOINT_DEFAULT = 13;  // 强化位控站立模式
+    McAction_RL_LOCOMOTION_DEFAULT = 14;  // 强化行走模式
+    McAction_RL_LOCOMOTION_ARM_EXT_JOINT_SERVO = 15;  // 强化行走上肢伺服模式
+    McAction_RL_NAVIGATION_DEFAULT = 16;  // 强化导航模式
+} */
+
+
+message McGait {
+    enum McGaitType {
+        WALK = 0;  // 原地踏步
+        SMART = 4;  // 智能行走
+    }
+    optional int32 keep_seconds = 1;
+    optional McGaitType gait_type = 2;
+}
+
+
+enum Stance {
+    FREEZE = 0;  // 冻结
+    STAND = 1;  // 站立
+}
+
+/*
+enum MotionPlayID {
+    1见面招手 = 0;
+    5_1绕手循环 = 1;
+    右手加油_1 = 2;
+    右手加油_2 = 3;
+    打太极拳 = 4;
+    拜年 = 5;
+    握手_1 = 6;
+    握手_2 = 7;
+    握手_3 = 8;
+    摊手 = 9;
+    跳舞_2 = 10;
+    跳舞_3 = 11;
+    跳舞_4 = 12;
+    跳舞_5 = 13;
+}
+*/
+
+message BehaviorTree {
+    repeated Behavior behavior_tree = 1;  // 多次的行为
+}
+
+message Behavior {
+    repeated McAction08 mc_actions = 1;  // action行为
+    optional HeadTrajectories head_trajectories = 2;  // 头部
+    optional BothFingerTrajectories both_finger_trajectories = 3;  // 手指
+    optional BothScalarTrajectories both_scalar_trajectories = 4;  // 手臂
+    optional LocomotionTrajectories locomotion_trajectories = 5;  // 行走
+    optional WaistTrajectories waist_trajectories = 6;  // 腰部
+    repeated int32 task_ids = 7;  // 任务id
+    repeated Stance stances = 8;  // 站立状态
+    repeated McGait mc_gaits = 9;  // 步态
+    // repeated MotionPlayID motion_play_ids = 10;  // 动作播放
+}

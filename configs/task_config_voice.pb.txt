@@ -1,0 +1,44 @@
+common_config: {
+    do_infer: true
+    do_eval: false
+    do_verify: true
+    orin_ip: "wss://aiem-gw.uat.agibot.com/v1/sessions"
+    x86_ip: "wss://aiem-gw.uat.agibot.com/v1/sessions"
+    agibot_eval_ws_path: "/home/zy/Downloads/test_proj/agibot_eval_ws"
+    device_sn: "device_0"
+}
+task_output_dir: "/home/zy/Downloads/test_proj/agibot_eval_ws/report"
+dataset_runner_config: [
+{
+dataset_output_name: "001_action"
+dataset_path: "/home/zy/Downloads/voice_dataset/voice_dataset_full/must_passed_dataset/001_action.pb.txt"
+},
+{
+dataset_output_name: "002_action_e"
+dataset_path: "/home/zy/Downloads/voice_dataset/voice_dataset_full/must_passed_dataset/002_action_e.pb.txt"
+},
+{
+dataset_output_name: "003_FAQ"
+dataset_path: "/home/zy/Downloads/voice_dataset/voice_dataset_full/must_passed_dataset/003_FAQ.pb.txt"
+},
+{
+dataset_output_name: "004_FAQ_e"
+dataset_path: "/home/zy/Downloads/voice_dataset/voice_dataset_full/must_passed_dataset/004_FAQ_e.pb.txt"
+},
+{
+dataset_output_name: "005_internet_QA"
+dataset_path: "/home/zy/Downloads/voice_dataset/voice_dataset_full/must_passed_dataset/005_internet_QA.pb.txt"
+},
+{
+dataset_output_name: "006_negative_example"
+dataset_path: "/home/zy/Downloads/voice_dataset/voice_dataset_full/must_passed_dataset/006_negative_example.pb.txt"
+},
+{
+dataset_output_name: "007_unsupport_action"
+dataset_path: "/home/zy/Downloads/voice_dataset/voice_dataset_full/must_passed_dataset/007_unsupport_action.pb.txt"
+},
+{
+dataset_output_name: "008_unsupport_action_e"
+dataset_path: "/home/zy/Downloads/voice_dataset/voice_dataset_full/must_passed_dataset/008_unsupport_action_e.pb.txt"
+}
+]

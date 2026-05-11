@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+message RpcStepVerifyResult {
+
+}
+
+message StepCommonRes {
+
+}
+
+message StepAvailActionsRes{
+
+}
+
+message StepAvailCommandRes {}
+
+message StepCommonTaskRes {}
+
+message StepMcJointStateRes {}
+
+message StepHandStateRes {}
+
+message StepNeckStateRes {}
